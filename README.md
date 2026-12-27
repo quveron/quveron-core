@@ -1,2 +1,17 @@
-# quveron-core
-Experimental open-source blockchain: 21M max supply, CPU-friendly mining, low fees, no premine. Early design stage, not production ready.
+# Quveron (QVO)
+Experimental open-source blockchain. **Design stage: no network or coin exists yet.**
+
+## Goals
+- Max supply: 21,000,000 QVO (80% mining, 20% plugin rewards) over 50 years
+- No premine, no token sale
+- CPU-friendly proof of work, 60-second blocks
+- Low fees and community plugins
+- Post-quantum signatures (ML-DSA), planned
+
+## Status
+- [ ] Mini blockchain prototype
+- [ ] Two-node test
+- [ ] Public testnet
+
+## Disclaimer
+This is not an offer to sell anything, nor financial or legal advice.
