@@ -223,11 +223,11 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Never commit wallets
-wallet.json
-wallet_friend.json
+wallet*.json
 
 # Never commit
 chain.json
 mempool.json
 chain4.json
 mempool4.json
+data/
