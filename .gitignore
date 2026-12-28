@@ -224,3 +224,7 @@ __marimo__/
 
 # Never commit wallets
 wallet.json
+
+# Never commit
+chain.json
+mempool.json
