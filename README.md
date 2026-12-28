@@ -19,13 +19,13 @@ This is not an offer to sell anything, nor financial or legal advice.
 ## Run the prototype (learning code, test coins only)
 
     python -m pip install -r requirements.txt
-    python quveron_stage2b.py              # create or restore a wallet
-    python quveron_stage3.py friend        # create a test recipient
-    python quveron_stage3.py mine
-    python quveron_stage3.py balance
-    python quveron_stage3.py send <friend_address> 0.5
-    python quveron_stage3.py mine          # confirm the transaction
-    python quveron_stage3.py balance <friend_address>
+    python cli.py wallet                        # create or restore a wallet
+    python cli.py friend                        # create a test recipient
+    python cli.py mine 2
+    python cli.py balance
+    python cli.py send <friend_address> 0.5
+    python cli.py mine                          # confirm the transaction
+    python cli.py balance <friend_address>
+    python tests.py                             # run the automated tests
 
-Optional: `python quveron_stage1.py` demonstrates proof of work on its own.
-`quveron_stage2.py` is a shared module used by the later stages.
+Older step-by-step examples are in `prototypes/`.
