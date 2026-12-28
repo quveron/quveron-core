@@ -224,7 +224,10 @@ __marimo__/
 
 # Never commit wallets
 wallet.json
+wallet_friend.json
 
 # Never commit
 chain.json
 mempool.json
+chain4.json
+mempool4.json
