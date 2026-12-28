@@ -127,6 +127,11 @@ def check_block(block, chain, balances, nonces):
     balances[block["miner"]] = balances.get(block["miner"], 0) + reward
 
 
+def chain_work(chain):
+    """Total expected hashes; the valid chain with the most work wins."""
+    return sum(2**256 // (int(b["target"], 16) + 1) for b in chain[1:])
+
+
 def replay(chain):
     """Validate the whole chain and return (balances, nonces)."""
     if not chain or chain[0] != GENESIS:
@@ -140,8 +145,9 @@ def replay(chain):
     return balances, nonces
 
 
-def mine_block(chain, pending, miner):
-    """Return a new block. Invalid pending transactions are skipped."""
+def mine_block(chain, pending, miner, stop=lambda: False):
+    """Return a new block, or None if stop() asks to give up.
+    Invalid pending transactions are skipped."""
     balances, nonces = replay(chain)
     txs = []
     for tx in pending:
@@ -166,5 +172,7 @@ def mine_block(chain, pending, miner):
         if int(block["hash"], 16) < target:
             return block
         block["nonce"] += 1
+        if block["nonce"] % 100 == 0 and stop():
+            return None
         if block["nonce"] % 500 == 0:
             block["timestamp"] = max(now_ms(), earliest)

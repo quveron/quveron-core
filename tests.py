@@ -1,8 +1,10 @@
 """Run: python tests.py"""
 import copy
+import tempfile
 import unittest
 
 import chain as c
+import node as n
 import wallet as w
 
 # Easy difficulty so tests run fast
@@ -59,6 +61,13 @@ class Rules(unittest.TestCase):
         total = sum(r * c.BLOCKS_PER_PERIOD for r in c.REWARDS)
         self.assertLessEqual(total, 16_800_000 * c.COIN)
         self.assertEqual(c.block_reward(10 * c.BLOCKS_PER_PERIOD + 1), 0)
+
+    def test_node_prefers_more_work(self):
+        with tempfile.TemporaryDirectory() as folder:
+            node = n.Node(folder)
+            self.assertTrue(node.adopt(self.chain))
+            self.assertFalse(node.adopt(self.chain[:2]))
+            self.assertEqual(len(node.chain), 3)
 
 
 if __name__ == "__main__":
