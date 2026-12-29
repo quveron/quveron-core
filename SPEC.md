@@ -55,14 +55,25 @@ Every node MUST reject any block that breaks one of these:
 
 ## 5. Transactions
 
-Fields: version, type, sender public key, nonce, fee, expiry height, payload, signature.
+Fields: version, type, sender address, optional sender public key, nonce, fee, expiry height, payload, signature.
 
 - `nonce` MUST equal the sender's next nonce.
 - A transaction is invalid after its expiry height.
 - Minimum fee for a transfer: 0.0001 QVO **[proposed]**, scaled by size.
 - Types: transfer, plugin registration, voter registration, attestation, vote commit, vote reveal, challenge.
 
-**Capacity.** A transfer is about 5.4 KB. At 100 transactions per 60-second block the chain can grow by roughly 280 GB per year. Options to decide: register each public key once and reference it later (about 3.4 KB per transfer), prune old signatures on non-archive nodes, or set a lower block limit.
+### 5.1 Public key registration (decided)
+
+Each public key is stored in the chain state once. There is no separate registration step.
+
+- If the state holds no key for the sender, the transaction MUST include the public key, and `address(public_key)` MUST equal the sender address.
+- If the state already holds the key, the transaction MUST NOT include it, so that every transaction has only one valid form.
+- A key is registered when the transaction is applied in a block. Later transactions in the same block may rely on it.
+- The signature covers the sender address and all other fields except the signature itself.
+- A chain reorganisation MUST also roll back keys registered in the removed blocks. Wallets and nodes then include the key again if needed.
+- The state root commits to registered keys.
+
+**Capacity.** A first transfer is about 5.4 KB and later transfers about 3.4 KB. At 100 transfers per 60-second block the chain can still grow by roughly 180 GB per year. Pruning old signatures on non-archive nodes and the block limit remain open.
 
 ## 6. Blocks and consensus
 
@@ -188,7 +199,7 @@ There is no hidden upgrade key. A consensus change needs a public proposal, test
 - How is duplicate identity detected without exposing personal data?
 - Should one developer be limited to one winning slot per round?
 - Deposit size for plugin registration, and when is it returned?
-- Block capacity and public key registration (section 5).
+- Block capacity limit and signature pruning (section 5.1).
 - Maximum reorganisation depth: it limits attacks but can split the network.
 - Randomness for tie breaks.
 - Who pays for verification and audits?
@@ -202,7 +213,7 @@ This specification is the source of truth. If code and specification disagree, i
 | Python (`quveron-core`) | Prototype and reference for experiments. Test coins only. |
 | Rust (`quveron-rs`, planned) | Candidate for testnet and, after audits, mainnet. |
 
-The Python prototype differs from this specification: JSON encoding, scrypt instead of the proposed RandomX, no state root or Merkle root, no expiry height, no encrypted transport, no voting or plugin rewards. Python test chains will not carry over.
+The Python prototype differs from this specification: JSON encoding, scrypt instead of the proposed RandomX, no state root or Merkle root, no expiry height, no encrypted transport, no voting or plugin rewards, and it sends the public key in every transaction. Python test chains will not carry over.
 
 Migration stages, each finished only when its tests pass:
 
