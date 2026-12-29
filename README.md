@@ -9,7 +9,7 @@ Experimental open-source blockchain. **Design stage: no network or coin exists y
 - Post-quantum signatures (ML-DSA), planned
 
 ## Status
-- [ ] Mini blockchain prototype
+- [x] Mini blockchain prototype
 - [ ] Two-node test
 - [ ] Public testnet
 
