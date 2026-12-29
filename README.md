@@ -29,3 +29,5 @@ This is not an offer to sell anything, nor financial or legal advice.
     python tests.py                             # run the automated tests
 
 Older step-by-step examples are in `prototypes/`.
+
+See [running on two computers](docs/TWO-COMPUTER-TEST.md).
